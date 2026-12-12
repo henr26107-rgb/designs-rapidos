@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Designs Fashion</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f4f6;--pn:#fff;--tx:#1b1b1f;--mt:#6b6b76;--bd:#dcdce2;--ac:#6d4aff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121216;--pn:#1c1c22;--tx:#f0f0f4;--mt:#9a9aa6;--bd:#33333c;--ac:#8d72ff}}
+:root[data-theme="dark"]{--bg:#121216;--pn:#1c1c22;--tx:#f0f0f4;--mt:#9a9aa6;--bd:#33333c;--ac:#8d72ff}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:12px 16px;border-bottom:1px solid var(--bd);background:var(--pn)}
+h1{font-size:17px;margin:0}
+h2{font-size:13px;margin:0 0 8px;color:var(--mt);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+main{display:grid;grid-template-columns:230px minmax(0,1fr) minmax(0,1fr);gap:12px;padding:12px}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+.p{background:var(--pn);border:1px solid var(--bd);border-radius:12px;padding:12px}
+.p+.p{margin-top:12px}
+main>.p+.p{margin-top:0}
+button,select,input[type=text]{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:7px 10px;cursor:pointer}
+input[type=text]{width:100%;cursor:text}
+button:hover{border-color:var(--ac)}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+label{display:block;font-size:12px;color:var(--mt);margin:8px 0 3px}
+input[type=range]{width:100%}
+input[type=color]{width:100%;height:34px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);padding:2px}
+select{width:100%}
+canvas{width:100%;display:block;border-radius:8px;touch-action:none}
+#ed{aspect-ratio:1;cursor:move}
+#v3{aspect-ratio:1;cursor:grab;background:var(--bg)}
+.sw{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.sw button{width:26px;height:26px;padding:0;border-radius:50%}
+.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+small{color:var(--mt);display:block;margin-top:6px}
+#props{display:none}
+</style>
+<style>
+:root{--bg:#eef0f6;--pn:#fff;--bd:#e1e4ee;--ac:#6d4aff;--ac2:#ff5fa2;--sh:0 8px 30px rgba(40,30,90,.08)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c0c12;--pn:#16161f;--bd:#2a2a38;--ac:#8d72ff;--ac2:#ff6fae;--sh:0 8px 30px rgba(0,0,0,.45)}}
+:root[data-theme="dark"]{--bg:#0c0c12;--pn:#16161f;--bd:#2a2a38;--ac:#8d72ff;--ac2:#ff6fae;--sh:0 8px 30px rgba(0,0,0,.45)}
+body{min-height:100vh;background:radial-gradient(900px 500px at 10% -10%,color-mix(in srgb,var(--ac) 20%,transparent),transparent),radial-gradient(800px 500px at 100% 0,color-mix(in srgb,var(--ac2) 15%,transparent),transparent),var(--bg)}
+header{display:flex;align-items:center;gap:12px;padding:14px 20px;background:color-mix(in srgb,var(--pn) 78%,transparent);backdrop-filter:blur(12px)}
+.logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--ac),var(--ac2));display:grid;place-items:center;font-size:19px}
+header b{font-size:16px;letter-spacing:-.01em;display:block}header span{color:var(--mt);font-size:12px}
+.p{border-radius:16px;box-shadow:var(--sh)}
+button{transition:.15s;font-weight:500}
+button:hover{transform:translateY(-1px);box-shadow:0 4px 12px color-mix(in srgb,var(--ac) 30%,transparent)}
+.on{background:linear-gradient(135deg,var(--ac),var(--ac2));border-color:transparent}
+input[type=range]{accent-color:var(--ac)}
+#ed{box-shadow:0 0 0 1px var(--bd),var(--sh)}
+#v3{background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--pn) 60%,var(--ac) 14%),var(--bg) 78%);box-shadow:0 0 0 1px var(--bd)}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.hd h2{margin:0}.hd button{padding:4px 9px;font-size:12px}
+</style>
+<style>
+/* Visual neutro, estilo Photopea */
+:root:root:root{--bg:#262626;--pn:#333;--bd:#1b1b1b;--tx:#d6d6d6;--mt:#9a9a9a;--ac:#8a8a8a;--ac2:#8a8a8a;--sh:none;color-scheme:dark}
+*{scrollbar-width:thin;scrollbar-color:#666 #2a2a2a}
+body{background:var(--bg);font-size:12px}
+header{background:#1f1f1f;border-bottom:1px solid #111;padding:6px 12px;backdrop-filter:none}
+.logo{width:24px;height:24px;border-radius:4px;background:#4a4a4a;font-size:13px;filter:grayscale(1)}
+header b{font-size:13px;font-weight:600;letter-spacing:0}
+header span{display:none}
+main{grid-template-columns:250px minmax(0,1fr) minmax(0,1fr);gap:2px;padding:2px}
+@media(min-width:901px){aside{position:sticky;top:0;max-height:calc(100vh - 40px);overflow:auto}}
+.p{border-radius:0;box-shadow:none;border:1px solid #1b1b1b;background:var(--pn);padding:8px}
+.p+.p,aside .p+.p{margin-top:2px}
+main>.p+.p{margin-top:0}
+h2{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#a8a8a8;border-bottom:1px solid #262626;padding-bottom:4px;margin:0 0 6px}
+.hd h2{border:0;padding:0;margin:0}
+button,select,input[type=text]{border-radius:3px;background:#4a4a4a;border:1px solid #262626;color:#e0e0e0;padding:4px 8px;font-size:12px;font-weight:400;filter:grayscale(1)}
+button:hover{background:#585858;border-color:#262626;transform:none;box-shadow:none}
+.on,button.on{background:#666;border-color:#8a8a8a;color:#fff}
+#ly button.on{background:#4b5c73;border-color:#6a7f99}
+.sw button{filter:none;border-radius:2px;border:1px solid #1b1b1b}
+label{font-size:11px;color:#a8a8a8;margin:6px 0 2px}
+input[type=range]{accent-color:#a0a0a0;height:14px}
+input[type=color]{height:22px;border-radius:3px;border:1px solid #262626;background:#4a4a4a;padding:1px}
+#ed{border-radius:0;box-shadow:0 0 0 1px #111}
+#v3{border-radius:0;box-shadow:0 0 0 1px #111;background:radial-gradient(circle at 50% 40%,#3d3d3d,#222 80%)}
+small{font-size:11px;color:#8c8c8c}
+</style>
+
+<style>
+/* Workspace refinado: editor escuro, painéis técnicos e área de trabalho ampla */
+:root:root:root{--bg:#202126;--pn:#292b31;--bd:#3b3e47;--tx:#eceef4;--mt:#9da2ae;--ac:#8b72ff;--ac2:#c18cff;--sh:0 12px 34px rgba(0,0,0,.22);color-scheme:dark}
+body{min-height:100vh;background:#202126;color:var(--tx);font-size:13px;letter-spacing:.005em}
+header{height:54px;padding:0 18px;background:#191a1f;border-bottom:1px solid #111318;box-shadow:0 2px 12px #0003;position:relative;z-index:3}
+.logo{width:30px;height:30px;border-radius:8px;background:linear-gradient(145deg,#866bff,#bb83ff);filter:none;color:white}
+header b{font-size:14px;letter-spacing:.01em}header span{display:block;color:#9297a4;font-size:11px}
+main{grid-template-columns:258px minmax(360px,1.12fr) minmax(340px,.92fr);gap:8px;padding:10px;align-items:start;max-width:1900px;margin:0 auto}
+.p{background:#292b31;border:1px solid #3a3d46;border-radius:9px;padding:11px;box-shadow:0 5px 18px #0002}
+.p+.p,aside .p+.p{margin-top:8px}main>.p+.p{margin-top:0}
+h2{font-size:10px;color:#aeb3bf;letter-spacing:.11em;border-bottom:1px solid #3a3d46;padding-bottom:7px;margin-bottom:9px}
+.hd{margin-bottom:10px}.hd h2{border:0;padding:0;margin:0}
+button,select,input[type=text]{background:#353841;border:1px solid #4a4e59;color:#edf0f6;border-radius:5px;padding:6px 9px;font-size:12px;transition:background .16s,border-color .16s,transform .16s;filter:none}
+button:hover{background:#444854;border-color:#8b72ff;transform:translateY(-1px);box-shadow:0 4px 12px #0003}
+button:active{transform:translateY(0)}
+button.on,.on{background:linear-gradient(135deg,#765be8,#9b6de7);border-color:#a78bfa;color:white}
+#ly button.on{background:#514477;border-color:#9277e8}
+label{font-size:11px;color:#aeb3bf;margin:8px 0 4px}
+input[type=range]{accent-color:#9a80ff;height:16px}
+input[type=color]{height:28px;border-radius:5px;border:1px solid #4a4e59;background:#353841}
+select{width:100%;cursor:pointer}
+.g{gap:6px}.g button{min-height:30px}
+#ed{border-radius:5px;box-shadow:0 0 0 1px #111,0 8px 24px #0004;background-color:#e7e7e7;background-image:linear-gradient(45deg,#d7d7d7 25%,transparent 25%),linear-gradient(-45deg,#d7d7d7 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#d7d7d7 75%),linear-gradient(-45deg,transparent 75%,#d7d7d7 75%);background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0}
+#v3{border-radius:5px;box-shadow:0 0 0 1px #111,0 8px 24px #0005;background:radial-gradient(ellipse at 50% 42%,#50535e 0,#30323a 52%,#202127 100%)}
+small{font-size:10px;line-height:1.5;color:#969ba8}
+#props{border-color:#5c4b91}#props h2{color:#c3b4ff}
+#txt,#fnt,#stl,#bl{background:#353841}
+.sw button{width:23px;height:23px;border-radius:5px;box-shadow:inset 0 0 0 1px #ffffff22}
+#edT{font-size:11px;letter-spacing:.1em}
+.hd button{font-size:11px;padding:5px 8px}
+aside{min-width:0}
+@media(max-width:1100px){main{grid-template-columns:230px minmax(0,1fr)}main>section:last-child{grid-column:2}aside{grid-row:1 / span 2}}
+@media(max-width:720px){header{height:50px;padding:0 12px}main{display:flex;flex-direction:column;padding:7px;gap:7px}main>*,aside{width:100%;max-width:none}aside{display:contents}aside .p{width:100%}main>section{width:100%}#ed,#v3{max-height:78vw} .p{padding:9px}}
+</style>
+
+</head>
+<body>
+<header><div class="logo">✦</div><div><b>DESIGNS FASHION</b><span>Estúdio de criação · edição de estampas e mockup 3D</span></div></header>
+<main>
+<aside>
+  <div class="p">
+    <h2>Adicionar</h2>
+    <div class="g">
+      <button id="aT">🔤 Texto</button><button id="aR">▭ Retângulo</button>
+      <button id="aC">● Círculo</button><button id="aTr">▲ Triângulo</button><button id="aS">★ Estrela</button><button id="aH">♥ Coração</button><button id="aI" style="grid-column:1/-1">🖼 Enviar imagem</button>
+    </div>
+    <input type="file" id="fi" accept="image/*" hidden>
+    <div class="g" style="margin-top:6px"><button id="tb">🖌 Pincel</button><button id="te">🧽 Borracha</button><button id="un">↶ Desfazer</button><button id="re">↷ Refazer</button></div>
+    <label>Pincel: tamanho</label><input type="range" id="bs" min="1" max="80" value="14"><input type="color" id="bc" value="#111111" style="margin-top:6px">
+  </div>
+  <div class="p">
+    <h2>Lado</h2>
+    <div class="g"><button id="bf" class="on">Frente</button><button id="bb">Costas</button></div>
+    <label>Cor da camiseta</label>
+    <input type="color" id="shc" value="#ffffff">
+    <div class="sw" id="sw"></div>
+  </div>
+  <div class="p"><h2>Exportar</h2><div class="g"><button id="dd" class="dl">⬇ Estampa PNG</button><button id="dm" class="dl">⬇ Mockup PNG</button></div><small id="dlm">A estampa sai com fundo transparente, do lado que você está editando.</small></div>
+  <div class="p"><h2>Camadas</h2><div id="ly" style="max-height:180px;overflow:auto"></div></div>
+  <div class="p" id="props">
+    <h2>Objeto</h2>
+    <div id="txtw">
+      <label>Texto</label><input type="text" id="txt">
+      <label>Estilo</label><select id="stl"><option value="">Normal</option><option value="bold ">Negrito</option><option value="italic ">Itálico</option><option value="bold italic ">Negrito itálico</option></select><label>Fonte</label>
+      <select id="fnt">
+        <option value="Impact">Impact</option>
+        <option value="'Arial Black'">Arial Black</option>
+        <option value="Georgia">Georgia</option>
+        <option value="'Courier New'">Courier New</option>
+        <option value="'Brush Script MT'">Cursiva</option><option value="Verdana">Verdana</option><option value="'Times New Roman'">Times</option><option value="'Trebuchet MS'">Trebuchet</option><option value="'Comic Sans MS'">Comic</option><option value="'Lucida Handwriting'">Manuscrita</option>
+      </select>
+    </div>
+    <label>Cor</label><input type="color" id="col"><label>Cor 2 (degradê)</label><input type="color" id="c2" value="#ff5fa2"><label><input type="checkbox" id="g2on"> Ativar degradê</label>
+    <label>Tamanho</label><input type="range" id="sz" min="10" max="600">
+    <label>Rotação</label><input type="range" id="rot" min="-180" max="180"><label>Opacidade</label><input type="range" id="op" min="5" max="100"><label>Modo de mistura</label><select id="bl"><option value="source-over">Normal</option><option value="multiply">Multiplicar</option><option value="screen">Tela</option><option value="overlay">Sobrepor</option><option value="darken">Escurecer</option><option value="lighten">Clarear</option><option value="difference">Diferença</option></select><h2 style="margin:14px 0 0">Ajustes</h2><div id="fxw"></div><div id="txo"><label>Contorno</label><input type="range" id="stw" min="0" max="20"><input type="color" id="stc" value="#000000" style="margin-top:6px"></div><div class="g" style="margin-top:10px"><button id="ce">↔ Centralizar</button><button id="fl">⇋ Espelhar</button></div>
+    <div class="g" style="margin-top:10px">
+      <button id="up">⬆ Subir</button><button id="dn">⬇ Descer</button>
+      <button id="du">⧉ Duplicar</button><button id="de">🗑 Excluir</button>
+    </div>
+  </div>
+</aside>
+<section class="p">
+  <h2 id="edT">Design — frente</h2>
+  <canvas id="ed" width="600" height="600"></canvas>
+  <small>Clique para selecionar e arraste para mover. Tecla Delete apaga o objeto selecionado.</small>
+</section>
+<section class="p">
+  <div class="hd"><h2>Mockup 3D</h2><span><button id="au">⟳ Auto-giro</button> <button id="wd">💨 Vento</button> <button id="rv">⌖ Resetar</button></span></div>
+  <canvas id="v3"></canvas>
+  <div class="g" style="margin-top:10px"><div><label>Tecido</label><select id="fb"><option value="alg">Algodão</option><option value="poli">Poliéster brilhante</option><option value="lin">Linho rústico</option></select></div><div><label>Fundo</label><select id="bgs"><option value="x">Padrão</option><option value="a">Estúdio</option><option value="b">Branco</option><option value="c">Escuro</option><option value="d">Pôr do sol</option><option value="e">Menta</option></select></div></div>
+  <label>Dobras do tecido</label><input type="range" id="wr" min="0" max="300" value="100">
+  <label>Intensidade da luz</label><input type="range" id="lt" min="30" max="200" value="100">
+  <label>Altura da estampa</label><input type="range" id="py" min="-60" max="60" value="5">
+  <label>Tamanho da estampa</label><input type="range" id="ps" min="50" max="140" value="100">
+  <label><input type="checkbox" id="hg" checked> Mostrar cabide</label>
+  <small>Arraste para girar a camiseta. Role o mouse para aproximar. Clique com o botão direito no mockup ou no design para salvar a imagem.</small>
+</section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),N=600,TP=Math.PI*2;
+const S={front:[],back:[]};let side='front',sel=null,shirt='#ffffff',drag=null,goal=null;
+const mk=()=>{const c=document.createElement('canvas');c.width=c.height=N;return c};
+const tex={front:mk(),back:mk()};
+const disp=$('#ed'),dc=disp.getContext('2d');
+let tool='move',bp=null,bl=null,mv=0;const H=[],RH=[];
+const cp=o=>{const n={...o};if(o.f)n.f={...o.f};if(o.cv){n.cv=mk();n.cv.getContext('2d').drawImage(o.cv,0,0)}return n};
+function snap(){H.push({f:S.front.map(cp),b:S.back.map(cp)});if(H.length>40)H.shift();RH.length=0}
+function rest(h){S.front=h.f.map(cp);S.back=h.b.map(cp);sel=null;sync();render()}
+function undo(){if(H.length<2)return;RH.push(H.pop());rest(H[H.length-1])}
+function redo(){if(!RH.length)return;const h=RH.pop();H.push(h);rest(h)}
+function setTool(t){tool=tool===t?'move':t;$('#tb').classList.toggle('on',tool==='brush');$('#te').classList.toggle('on',tool==='erase');disp.style.cursor=tool==='move'?'move':'crosshair'}
+function stroke(x0,y0,x1,y1){const c=bp.cv.getContext('2d');c.save();c.globalCompositeOperation=tool==='erase'?'destination-out':'source-over';c.strokeStyle=$('#bc').value;c.lineWidth=+$('#bs').value;c.lineCap=c.lineJoin='round';c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();c.restore();render()}
+const NM={text:'Texto',rect:'Retângulo',circ:'Círculo',tri:'Triângulo',star:'Estrela',heart:'Coração',img:'Imagem',paint:'Pintura'};
+function layers(){const L=$('#ly');L.innerHTML='';S[side].slice().reverse().forEach(o=>{const b=document.createElement('button');b.style.cssText='width:100%;text-align:left;margin-bottom:4px;opacity:'+(o.hid?.45:1);if(o===sel)b.className='on';b.textContent=(o.hid?'🚫 ':'👁 ')+NM[o.t]+(o.t==='text'?': '+o.text.slice(0,12):'');b.onclick=e=>{if(e.offsetX<30){o.hid=!o.hid;snap()}else sel=o;sync();render()};L.appendChild(b)})}
+
+function drawObj(c,o){
+  c.save();c.translate(o.x,o.y);c.rotate(o.r*Math.PI/180);{const gs=o.size/2,g=c.createLinearGradient(-gs,-gs,gs,gs);g.addColorStop(0,o.color);g.addColorStop(1,o.g2||o.color);c.fillStyle=o.g2?g:o.color}c.globalAlpha=o.a??1;c.scale(o.fx?-1:1,1);c.globalCompositeOperation=o.bm||'source-over';
+  const f=o.f;if(f){c.filter='brightness('+(f.br??100)+'%) contrast('+(f.ct??100)+'%) saturate('+(f.sa??100)+'%) hue-rotate('+(f.hu||0)+'deg) grayscale('+(f.gs||0)+'%) blur('+(f.bu||0)+'px)';if(f.sh){c.shadowColor='rgba(0,0,0,.55)';c.shadowBlur=f.sh;c.shadowOffsetY=f.sh/3}}
+  if(o.t==='text'){c.font=(o.st||'')+o.size+'px '+o.font+',sans-serif';c.textAlign='center';c.textBaseline='middle';o.w=Math.max(10,c.measureText(o.text).width);o.h=o.size*1.1;if(o.sw){c.lineWidth=o.sw;c.strokeStyle=o.sc||'#000';c.lineJoin='round';c.strokeText(o.text,0,0)}c.fillText(o.text,0,0)}
+  else if(o.t==='rect'){o.w=o.size;o.h=o.size*.6;c.fillRect(-o.w/2,-o.h/2,o.w,o.h)}
+  else if(o.t==='paint'){o.w=o.h=0;c.drawImage(o.cv,-N/2,-N/2)}
+  else if(o.t==='tri'||o.t==='star'||o.t==='heart'){o.w=o.h=o.size;const s=o.size/2;c.beginPath();if(o.t==='tri'){c.moveTo(0,-s);c.lineTo(s,s*.8);c.lineTo(-s,s*.8)}else if(o.t==='star'){for(let i=0;i<10;i++){const r=i%2?s*.45:s,a=i*Math.PI/5-Math.PI/2;c.lineTo(Math.cos(a)*r,Math.sin(a)*r)}}else{c.moveTo(0,s*.85);c.bezierCurveTo(-s*1.3,s*.1,-s*.7,-s*.9,0,-s*.3);c.bezierCurveTo(s*.7,-s*.9,s*1.3,s*.1,0,s*.85)}c.closePath();c.fill()}
+  else if(o.t==='circ'){o.w=o.h=o.size;c.beginPath();c.arc(0,0,o.size/2,0,TP);c.fill()}
+  else{o.w=o.size;o.h=o.size*o.img.height/o.img.width;c.drawImage(o.img,-o.w/2,-o.h/2,o.w,o.h)}
+  if(o.sw&&o.t!=='text'&&o.t!=='img'&&o.t!=='paint'){c.lineWidth=o.sw;c.strokeStyle=o.sc||'#000';c.lineJoin='round';o.t==='rect'?c.strokeRect(-o.w/2,-o.h/2,o.w,o.h):c.stroke()}
+  c.restore();
+}
+function render(){
+  for(const k of['front','back']){const c=tex[k].getContext('2d');c.clearRect(0,0,N,N);S[k].forEach(o=>o.hid||drawObj(c,o))}
+  dc.clearRect(0,0,N,N);dc.fillStyle=shirt;dc.fillRect(0,0,N,N);dc.drawImage(tex[side],0,0);
+  if(sel){dc.save();dc.translate(sel.x,sel.y);dc.rotate(sel.r*Math.PI/180);dc.strokeStyle='#6d4aff';dc.lineWidth=2;dc.setLineDash([6,4]);dc.strokeRect(-sel.w/2-5,-sel.h/2-5,sel.w+10,sel.h+10);dc.restore()}
+  tx.front.needsUpdate=tx.back.needsUpdate=true;if(!drag&&!bl)layers();
+}
+function sync(){
+  $('#props').style.display=sel?'block':'none';if(!sel)return;
+  $('#col').value=sel.color;$('#sz').value=sel.size;$('#rot').value=sel.r;
+  $('#op').value=(sel.a??1)*100;$('#stw').value=sel.sw||0;$('#stc').value=sel.sc||'#000000';$('#txo').style.display=(sel.t==='img'||sel.t==='paint')?'none':'block';$('#g2on').checked=!!sel.g2;if(sel.g2)$('#c2').value=sel.g2;$('#stl').value=sel.st||'';$('#bl').value=sel.bm||'source-over';document.querySelectorAll('.fx').forEach(i=>{i.value=(sel.f&&sel.f[i.dataset.k])??FX.find(f=>f[0]===i.dataset.k)[4]});
+  $('#txtw').style.display=sel.t==='text'?'block':'none';
+  if(sel.t==='text'){$('#txt').value=sel.text;$('#fnt').value=sel.font}
+}
+function add(o){Object.assign(o,{x:N/2,y:N/2,r:0});S[side].push(o);sel=o;sync();render();snap()}
+function hit(x,y){
+  const a=S[side];
+  for(let i=a.length-1;i>=0;i--){
+    const o=a[i],t=o.r*Math.PI/180,dx=x-o.x,dy=y-o.y;
+    const lx=dx*Math.cos(t)+dy*Math.sin(t),ly=-dx*Math.sin(t)+dy*Math.cos(t);
+    if(Math.abs(lx)<=o.w/2&&Math.abs(ly)<=o.h/2)return o;
+  }
+  return null;
+}
+const pt=e=>{const r=disp.getBoundingClientRect();return[(e.clientX-r.left)*N/r.width,(e.clientY-r.top)*N/r.height]};
+disp.onpointerdown=e=>{const[x,y]=pt(e);disp.setPointerCapture(e.pointerId);if(tool!=='move'){bp=S[side].find(o=>o.t==='paint');if(!bp){bp={t:'paint',cv:mk(),size:1,color:'#000'};add(bp)}sel=bp;bl=[x,y];stroke(x,y,x,y);return}sel=hit(x,y);drag=sel?[x-sel.x,y-sel.y]:null;mv=0;sync();render()};
+disp.onpointermove=e=>{const[x,y]=pt(e);if(bl){stroke(bl[0],bl[1],x,y);bl=[x,y];return}if(!drag||!sel)return;sel.x=x-drag[0];sel.y=y-drag[1];mv=1;render()};
+disp.onpointerup=()=>{if(bl||mv)snap();bl=null;drag=null;mv=0;sync()};
+
+$('#aT').onclick=()=>add({t:'text',text:'Seu texto',size:80,color:'#e11d48',font:'Impact'});
+$('#aR').onclick=()=>add({t:'rect',size:240,color:'#2563eb'});
+$('#aC').onclick=()=>add({t:'circ',size:240,color:'#facc15'});
+$('#aTr').onclick=()=>add({t:'tri',size:240,color:'#16a34a'});$('#aS').onclick=()=>add({t:'star',size:240,color:'#facc15'});$('#aH').onclick=()=>add({t:'heart',size:240,color:'#e11d48'});
+$('#aI').onclick=()=>$('#fi').click();
+$('#fi').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const rd=new FileReader();
+  rd.onload=()=>{const im=new Image();im.onload=()=>add({t:'img',img:im,size:300,color:'#000'});im.src=rd.result};
+  rd.readAsDataURL(f);e.target.value='';
+};
+$('#col').oninput=e=>{if(sel){sel.color=e.target.value;render()}};
+$('#sz').oninput=e=>{if(sel){sel.size=+e.target.value;render()}};
+$('#rot').oninput=e=>{if(sel){sel.r=+e.target.value;render()}};
+$('#op').oninput=e=>{if(sel){sel.a=e.target.value/100;render()}};$('#stw').oninput=e=>{if(sel){sel.sw=+e.target.value;render()}};$('#stc').oninput=e=>{if(sel){sel.sc=e.target.value;render()}};$('#ce').onclick=()=>{if(sel){sel.x=N/2;render()}};$('#fl').onclick=()=>{if(sel){sel.fx=!sel.fx;render()}};
+const FX=[['br','Brilho',0,200,100],['ct','Contraste',0,200,100],['sa','Saturação',0,300,100],['hu','Matiz',-180,180,0],['gs','Cinza',0,100,0],['bu','Desfoque',0,20,0],['sh','Sombra',0,40,0]];
+$('#fxw').innerHTML=FX.map(f=>'<label>'+f[1]+'</label><input type="range" class="fx" data-k="'+f[0]+'" min="'+f[2]+'" max="'+f[3]+'" value="'+f[4]+'">').join('');
+document.querySelectorAll('.fx').forEach(i=>i.oninput=()=>{if(sel){(sel.f=sel.f||{})[i.dataset.k]=+i.value;render()}});
+$('#bl').onchange=e=>{if(sel){sel.bm=e.target.value;render()}};
+$('#c2').oninput=e=>{if(sel&&$('#g2on').checked){sel.g2=e.target.value;render()}};$('#g2on').onchange=e=>{if(sel){sel.g2=e.target.checked?$('#c2').value:null;render()}};$('#stl').onchange=e=>{if(sel){sel.st=e.target.value;render()}};
+$('#tb').onclick=()=>setTool('brush');$('#te').onclick=()=>setTool('erase');$('#un').onclick=undo;$('#re').onclick=redo;
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!['un','re','au','rv','wd','bf','bb','tb','te','aT','aR','aC','aTr','aS','aH','aI'].includes(b.id)&&!b.closest('#ly'))setTimeout(snap)});
+document.addEventListener('change',e=>{if(e.target.id!=='fi')snap()});
+document.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if((e.ctrlKey||e.metaKey)&&k==='z'){e.preventDefault();e.shiftKey?redo():undo()}else if((e.ctrlKey||e.metaKey)&&k==='y'){e.preventDefault();redo()}});
+$('#txt').oninput=e=>{if(sel){sel.text=e.target.value||' ';render()}};
+$('#fnt').onchange=e=>{if(sel){sel.font=e.target.value;render()}};
+$('#up').onclick=()=>{if(!sel)return;const a=S[side],i=a.indexOf(sel);if(i<a.length-1){[a[i],a[i+1]]=[a[i+1],a[i]];render()}};
+$('#dn').onclick=()=>{if(!sel)return;const a=S[side],i=a.indexOf(sel);if(i>0){[a[i],a[i-1]]=[a[i-1],a[i]];render()}};
+$('#du').onclick=()=>{if(!sel)return;const c={...sel,x:sel.x+24,y:sel.y+24};S[side].push(c);sel=c;render()};
+function del(){if(!sel)return;S[side]=S[side].filter(o=>o!==sel);sel=null;sync();render()}
+$('#de').onclick=del;
+document.addEventListener('keydown',e=>{if((e.key==='Delete'||e.key==='Backspace')&&sel&&!/INPUT|SELECT/.test(e.target.tagName)){e.preventDefault();del()}});
+
+function setSide(s){
+  side=s;sel=null;sync();
+  $('#bf').classList.toggle('on',s==='front');$('#bb').classList.toggle('on',s==='back');
+  $('#edT').textContent='Design — '+(s==='front'?'frente':'costas');
+  const tg=s==='front'?0:Math.PI;goal=Math.round((grp.rotation.y-tg)/TP)*TP+tg;
+  render();
+}
+$('#bf').onclick=()=>setSide('front');$('#bb').onclick=()=>setSide('back');
+
+/* ---------- 3D ---------- */
+const cv=$('#v3');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,preserveDrawingBuffer:true});
+R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.08;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.setPixelRatio(Math.min(devicePixelRatio||1,2));
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.1,100);cam.position.set(0,0,7.5);
+const hemi=new THREE.HemisphereLight(0xffffff,0x8888aa,.75);sc.add(hemi);
+const dl=new THREE.DirectionalLight(0xffffff,.7);dl.position.set(3,4,6);dl.castShadow=true;dl.shadow.mapSize.set(1024,1024);dl.shadow.camera.left=dl.shadow.camera.bottom=-3.5;dl.shadow.camera.right=dl.shadow.camera.top=3.5;dl.shadow.camera.far=20;dl.shadow.bias=-.0008;sc.add(dl);const wall=new THREE.Mesh(new THREE.PlaneGeometry(16,16),new THREE.ShadowMaterial({opacity:.3}));wall.position.z=-2.2;wall.receiveShadow=true;sc.add(wall);const rim=new THREE.DirectionalLight(0xb9a8ff,.45);rim.position.set(-4,2,-5);sc.add(rim);const fill=new THREE.DirectionalLight(0xffd6ea,.35);fill.position.set(-4,1,4);sc.add(fill);
+const sh=new THREE.Shape();
+sh.moveTo(-.4,1.32);sh.lineTo(-1.02,1.18);sh.lineTo(-1.78,.62);sh.lineTo(-1.45,.12);sh.lineTo(-1.04,.36);sh.quadraticCurveTo(-.93,0,-.96,-.5);
+sh.lineTo(-.99,-1.3);sh.quadraticCurveTo(0,-1.36,.99,-1.3);sh.lineTo(.96,-.5);sh.quadraticCurveTo(.93,0,1.04,.36);sh.lineTo(1.45,.12);sh.lineTo(1.78,.62);
+sh.lineTo(1.02,1.18);sh.lineTo(.4,1.32);sh.quadraticCurveTo(0,.72,-.4,1.32);
+const geo=new THREE.ExtrudeGeometry(sh,{depth:.07,bevelEnabled:true,bevelSize:.03,bevelThickness:.02,bevelSegments:3,curveSegments:20});
+geo.translate(0,0,-.035);
+function sub(g,n){g=g.toNonIndexed();let p=Array.from(g.attributes.position.array);const m=(u,v)=>u.map((x,j)=>(x+v[j])/2);for(let k=0;k<n;k++){const q=[];for(let i=0;i<p.length;i+=9){const a=p.slice(i,i+3),b=p.slice(i+3,i+6),c=p.slice(i+6,i+9),ab=m(a,b),bc=m(b,c),ca=m(c,a);q.push(...a,...ab,...ca,...ab,...b,...bc,...ca,...bc,...c,...ab,...bc,...ca)}p=q}const r=new THREE.BufferGeometry(),uv=[];for(let i=0;i<p.length;i+=3)uv.push((p[i]+p[i+2])*.8,p[i+1]*.8);r.setAttribute('position',new THREE.Float32BufferAttribute(p,3));r.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));r.computeVertexNormals();return r}
+function bul(x,y){
+  const ax=Math.abs(x),ss=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
+  const yT=ax<.4?1.02+.3*(ax/.4)**2:1.32-.23*(ax-.4),dT=yT-y,dB=y+1.33,dS=1.0-ax;
+  const bt=.2*ss(Math.min(dT,dB,dS)/.45);
+  const yU=1.18-.737*(ax-1.02),yL=ax<1.45?.36-.585*(ax-1.04):.12+1.515*(ax-1.45);
+  const bs=.085*ss((ax-.95)/.15)*ss(Math.min(yU-y,y-yL,1.78-ax)/.25);
+  return Math.max(bt,bs);
+}
+function fabricFolds(x,y){
+  const gauss=(v,w)=>Math.exp(-(v*v)/(2*w*w));
+  // Ondulações suaves no tronco e pregas que nascem nas mangas.
+  const torso=.014*gauss(y+.18,.72)*Math.sin(y*13+x*3.2)+.010*gauss(x-.48,.10)*Math.sin(y*8)+.010*gauss(x+.48,.10)*Math.sin(y*8+.8);
+  const sleeve=.018*gauss(Math.abs(x)-1.18,.22)*Math.sin(y*10+x*5)*gauss(y-.48,.48);
+  const hem=.012*gauss(y+1.18,.09)*Math.cos(x*8);
+  return torso+sleeve+hem;
+}
+const gS=sub(geo,3),pb=gS.attributes.position.array;
+for(let i=0;i<pb.length;i+=3)pb[i+2]+=(pb[i+2]<0?-1:1)*(bul(pb[i],pb[i+1])+fabricFolds(pb[i],pb[i+1]));
+gS.computeVertexNormals();
+{const nr=gS.attributes.normal.array,mp={},K=i=>pb[i].toFixed(3)+','+pb[i+1].toFixed(3)+','+pb[i+2].toFixed(3);
+ for(let i=0;i<nr.length;i+=3){const k=K(i),m=mp[k]||(mp[k]=[0,0,0]);m[0]+=nr[i];m[1]+=nr[i+1];m[2]+=nr[i+2]}
+ for(let i=0;i<nr.length;i+=3){const m=mp[K(i)],l=Math.hypot(m[0],m[1],m[2])||1;nr[i]=m[0]/l;nr[i+1]=m[1]/l;nr[i+2]=m[2]/l}}
+const P0=pb.slice();
+const bc=document.createElement('canvas');bc.width=bc.height=512;{
+  const x=bc.getContext('2d'),d=x.createImageData(512,512);
+  for(let yy=0;yy<512;yy++)for(let xx=0;xx<512;xx++){
+    const i=(yy*512+xx)*4;
+    const weave=((xx%4===0)?7:0)+((yy%4===0)?5:0);
+    const grain=(Math.random()-.5)*24;
+    const v=Math.max(0,Math.min(255,132+weave+grain));
+    d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255;
+  }
+  x.putImageData(d,0,0);x.globalAlpha=.22;
+  for(let i=0;i<170;i++){
+    const xx=Math.random()*512,yy=Math.random()*512;
+    x.strokeStyle=i%2?'#ffffff':'#343434';x.lineWidth=.5+Math.random()*1.2;
+    x.beginPath();x.moveTo(xx,yy);x.lineTo(xx+Math.random()*24-12,yy+Math.random()*24-12);x.stroke();
+  }
+}
+const bump=new THREE.CanvasTexture(bc);bump.wrapS=bump.wrapT=THREE.RepeatWrapping;bump.repeat.set(2.5,2.5);
+const mat=new THREE.MeshStandardMaterial({color:shirt,roughness:.91,bumpMap:bump,bumpScale:.075,metalness:0});
+const cmat=new THREE.MeshStandardMaterial({color:shirt,roughness:.88,bumpMap:bump,bumpScale:.06,metalness:0});
+const grp=new THREE.Group();grp.add(Object.assign(new THREE.Mesh(gS,mat),{castShadow:true,receiveShadow:true}));
+// Costuras discretas para dar leitura de peça confeccionada.
+const seamMat=new THREE.MeshStandardMaterial({color:0x777982,roughness:.95,transparent:true,opacity:.48});
+function addSeam(points,radius=.006){
+  const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(p[0],p[1],p[2]??.075)));
+  const mesh=new THREE.Mesh(new THREE.TubeGeometry(curve,Math.max(24,points.length*8),radius,5,false),seamMat);
+  mesh.renderOrder=2;grp.add(mesh);
+}
+addSeam([[-.91,-1.20,.055],[-.48,-1.24,.075],[0,-1.25,.08],[.48,-1.24,.075],[.91,-1.20,.055]],.007);
+addSeam([[-.43,1.27,.055],[-.76,1.22,.06],[-1.02,1.12,.06],[-1.48,.64,.055]],.0055);
+addSeam([[.43,1.27,.055],[.76,1.22,.06],[1.02,1.12,.06],[1.48,.64,.055]],.0055);
+addSeam([[-1.55,.38,.055],[-1.48,.30,.055],[-1.39,.25,.055]],.006);
+addSeam([[1.55,.38,.055],[1.48,.30,.055],[1.39,.25,.055]],.006);
+
+const tx={front:new THREE.CanvasTexture(tex.front),back:new THREE.CanvasTexture(tex.back)};
+const DM=[];
+for(const k in tx){
+  tx[k].encoding=THREE.sRGBEncoding;tx[k].anisotropy=4;
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(1.4,1.4,20,20),new THREE.MeshStandardMaterial({map:tx[k],transparent:true,roughness:.96,metalness:0,depthWrite:false}));
+  m.position.set(0,.05,k==='front'?.058:-.058);if(k==='back')m.rotation.y=Math.PI;
+  grp.add(m);m.userData.p0=m.geometry.attributes.position.array.slice();DM.push(m);
+}
+{const nk=new THREE.QuadraticBezierCurve3(new THREE.Vector3(-.4,1.32,.015),new THREE.Vector3(0,.72,.015),new THREE.Vector3(.4,1.32,.015));
+ const cl=new THREE.Mesh(new THREE.TubeGeometry(nk,36,.085,12),cmat);cl.scale.z=.62;cl.castShadow=true;grp.add(cl);
+ const nk2=new THREE.QuadraticBezierCurve3(new THREE.Vector3(-.36,1.30,.072),new THREE.Vector3(0,.78,.075),new THREE.Vector3(.36,1.30,.072));
+ const rib=new THREE.Mesh(new THREE.TubeGeometry(nk2,36,.009,6),seamMat);grp.add(rib);
+ }
+const HG=new THREE.Group(),hm=new THREE.MeshStandardMaterial({color:0xc9c9d4,metalness:.85,roughness:.28});
+for(const s of[-1,1]){const a=new THREE.Mesh(new THREE.CylinderGeometry(.02,.02,1.04,12),hm);a.position.set(s*.5,1.315,0);a.rotation.z=-s*1.85;HG.add(a)}
+const hk=new THREE.Mesh(new THREE.TorusGeometry(.1,.02,10,28,4.6),hm);hk.position.set(0,1.72,0);hk.rotation.z=-.9;HG.add(hk);
+const hn=new THREE.Mesh(new THREE.CylinderGeometry(.02,.02,.26,10),hm);hn.position.set(0,1.58,0);HG.add(hn);HG.traverse(o=>o.castShadow=true);grp.add(HG);
+sc.add(grp);
+let rx=0,last=null,auto=false,vy=0,sw=0,swv=0,amp=.012,wr=1,prevY=0,tl=performance.now();
+$('#wd').onclick=()=>{swv+=5};
+const FAB={alg:[.85,.1],poli:[.4,.05],lin:[.95,.4]};
+const BG={x:'',a:'radial-gradient(circle at 50% 38%,#fff,#cfd2dc 80%)',b:'#fff',c:'radial-gradient(circle at 50% 40%,#2c2c3a,#08080c 80%)',d:'linear-gradient(160deg,#ffb88c,#de6262 55%,#5b3a8c)',e:'linear-gradient(160deg,#d8f5e8,#8fd3b6)'};
+$('#py').oninput=e=>DM.forEach(m=>m.position.y=e.target.value/100);
+$('#ps').oninput=e=>DM.forEach(m=>m.scale.set(e.target.value/100,e.target.value/100,1));
+$('#wr').oninput=e=>{wr=e.target.value/100};
+$('#lt').oninput=e=>{const v=e.target.value/100;dl.intensity=.7*v;hemi.intensity=.75*v};
+$('#hg').onchange=e=>{HG.visible=e.target.checked};
+$('#fb').onchange=e=>{const f=FAB[e.target.value];mat.roughness=cmat.roughness=f[0];mat.bumpScale=f[1];cmat.bumpScale=f[1]*.8};
+$('#bgs').onchange=e=>{cv.style.background=BG[e.target.value]};
+function phys(dt,t){
+  const w=(grp.rotation.y-prevY)/Math.max(dt,.001);prevY=grp.rotation.y;
+  swv+=(-60*(sw+.03*w)-5*swv)*dt;sw+=swv*dt;sw=Math.max(-.7,Math.min(.7,sw));
+  amp=(.003+Math.min(.03,Math.abs(swv)*.03))*wr;grp.rotation.z=sw*.12;
+  const pa=gS.attributes.position.array;
+  for(let i=0;i<pa.length;i+=3){const x=P0[i],y=P0[i+1],h=Math.max(0,(1.3-y)/2.6);pa[i]=x+sw*h*.8;pa[i+2]=P0[i+2]+Math.sin(y*5+t*3+x*2)*amp*(.3+h)+Math.sin(x*4-t*2.2)*amp*.4*Math.abs(x)}
+  gS.attributes.position.needsUpdate=true;
+  for(const m of DM){const s=m.rotation.y?-1:1,q=m.geometry.attributes.position.array,p0=m.userData.p0;for(let i=0;i<q.length;i+=3){const x=p0[i]*s*m.scale.x,y=p0[i+1]*m.scale.y+m.position.y,h=Math.max(0,(1.3-y)/2.6);q[i]=p0[i]+s*sw*h*.8;q[i+2]=p0[i+2]+bul(x,y)+fabricFolds(x,y)+s*(Math.sin(y*5+t*3+x*2)*amp*(.3+h)+Math.sin(x*4-t*2.2)*amp*.4*Math.abs(x))}m.geometry.attributes.position.needsUpdate=true}
+}
+$('#au').onclick=e=>{auto=!auto;e.target.classList.toggle('on',auto)};
+$('#rv').onclick=()=>{rx=0;grp.rotation.x=0;cam.position.z=7.5;auto=false;$('#au').classList.remove('on');setSide(side)};
+cv.onpointerdown=e=>{last=[e.clientX,e.clientY];goal=null;vy=0;cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'};
+cv.onpointermove=e=>{if(!last)return;vy=(e.clientX-last[0])*.01;grp.rotation.y+=vy;rx=Math.max(-.8,Math.min(.8,rx+(e.clientY-last[1])*.008));grp.rotation.x=rx;last=[e.clientX,e.clientY]};
+cv.onpointerup=()=>{last=null;cv.style.cursor='grab'};
+cv.addEventListener('wheel',e=>{e.preventDefault();cam.position.z=Math.max(3.5,Math.min(12,cam.position.z+e.deltaY*.005))},{passive:false});
+function loop(){
+  const w=cv.clientWidth,h=cv.clientHeight;
+  if(w&&(cv.width!==Math.round(w*R.getPixelRatio())||cv.height!==Math.round(h*R.getPixelRatio()))){R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+  if(goal!==null){grp.rotation.y+=(goal-grp.rotation.y)*.12;if(Math.abs(goal-grp.rotation.y)<.005)goal=null}
+  const nw=performance.now(),dt=Math.min(.05,(nw-tl)/1000);tl=nw;
+  if(!last&&goal===null){grp.rotation.y+=vy;vy*=.96;if(Math.abs(vy)<.0004)vy=0}
+  if(auto&&!last&&goal===null&&!vy)grp.rotation.y+=.008;
+  phys(dt,nw/1000);
+  R.render(sc,cam);requestAnimationFrame(loop);
+}
+
+/* ---------- cor da camiseta ---------- */
+function setShirt(c){shirt=c;mat.color.set(c);cmat.color.set(c);$('#shc').value=c;render()}
+$('#shc').oninput=e=>setShirt(e.target.value);
+['#ffffff','#111111','#e11d48','#2563eb','#16a34a','#facc15'].forEach(c=>{
+  const b=document.createElement('button');b.style.background=c;b.title=c;b.onclick=()=>setShirt(c);$('#sw').appendChild(b);
+});
+
+/* ---------- design inicial ---------- */
+add({t:'circ',size:380,color:'#6d4aff'});
+add({t:'text',text:'MINHA ARTE',size:76,color:'#ffffff',font:'Impact'});
+sel=null;sync();render();H.length=0;snap();
+let DL=null;
+DL={save:({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;document.body.appendChild(a);a.click();a.remove();return Promise.resolve()}};
+function out(c,name){if(!DL)return;c.toBlob(b=>{if(!b)return;DL.save({filename:name,data:b}).then(()=>{$('#dlm').textContent='Arquivo salvo!'}).catch(e=>{$('#dlm').textContent=(e&&e.code==='declined')?'Download cancelado.':'Não foi possível salvar neste dispositivo.'})},'image/png')}
+$('#dd').onclick=()=>{render();out(tex[side],'estampa-'+(side==='front'?'frente':'costas')+'.png')};
+$('#dm').onclick=()=>{R.render(sc,cam);out(cv,'mockup-camiseta-3d.png')};
+loop();
+</script>
+</body>
+</html>
